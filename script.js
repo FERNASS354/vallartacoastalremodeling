@@ -1,39 +1,73 @@
-const menuToggle = document.querySelector('.menu-toggle');
-const mainNav = document.querySelector('.main-nav');
+const themeChoices = [...document.querySelectorAll('[data-theme-choice]')];
 
-if (menuToggle && mainNav) {
-  const openLabel = menuToggle.getAttribute('aria-label');
-  const closeLabel = document.documentElement.lang === 'es' ? 'Cerrar navegación' : 'Close navigation';
-
-  function setMenu(open) {
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? closeLabel : openLabel);
-    mainNav.classList.toggle('open', open);
-  }
-
-  menuToggle.addEventListener('click', () => {
-    setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
-  });
-  mainNav.addEventListener('click', event => {
-    if (event.target.closest('a')) setMenu(false);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
-      setMenu(false);
-      menuToggle.focus();
-    }
-  });
-
-  const previousLinks = [...mainNav.querySelectorAll('[data-legacy-fragment]')];
-  if (previousLinks.length) {
-    function redirectPreviousSection() {
-      const link = previousLinks.find(item => item.dataset.legacyFragment === location.hash);
-      if (link) location.replace(link.href);
-    }
-
-    window.addEventListener('hashchange', redirectPreviousSection);
-    redirectPreviousSection();
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  for (const button of themeChoices) {
+    button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme));
   }
 }
-const year=document.querySelector('#year');if(year)year.textContent=new Date().getFullYear();
-document.querySelector('#project-form')?.addEventListener('submit',event=>{event.preventDefault();const form=new FormData(event.currentTarget);const spanish=document.documentElement.lang==='es';const name=spanish?'Hola, mi nombre es':'Hello, my name is';const location=spanish?'Ubicación de la propiedad':'Property location';const type=spanish?'Tipo de proyecto':'Project type';const details=spanish?'Detalles del proyecto':'Project details';const message=[`${name} ${form.get('name')}.`,`${location}: ${form.get('location')}.`,`${type}: ${form.get('project')}.`,form.get('details')?`${details}: ${form.get('details')}`:''].filter(Boolean).join('\n');window.open(`https://wa.me/523228897268?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer')});
+
+let savedTheme;
+try {
+  savedTheme = localStorage.getItem('vcr-theme');
+} catch {
+  // Browsers can disable storage. Switching themes still works on the current page.
+}
+if (themeChoices.some(button => button.dataset.themeChoice === savedTheme)) applyTheme(savedTheme);
+
+for (const button of themeChoices) {
+  button.addEventListener('click', () => {
+    const theme = button.dataset.themeChoice;
+    applyTheme(theme);
+    try {
+      localStorage.setItem('vcr-theme', theme);
+    } catch {
+      // The current selection remains active for this page.
+    }
+  });
+}
+
+const menus = [...document.querySelectorAll('header details')];
+for (const menu of menus) {
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  menu.addEventListener('toggle', () => {
+    if (menu.open) for (const other of menus) if (other !== menu) other.open = false;
+  });
+}
+for (const type of ['click', 'focusin']) {
+  document.addEventListener(type, event => {
+    for (const menu of menus) {
+      if (!menu.contains(event.target) || (type === 'click' && event.target.closest('a'))) menu.open = false;
+    }
+  });
+}
+
+const scenes = [...document.querySelectorAll('[data-scene]')];
+if (scenes.length) {
+  let current = 0;
+  document.querySelector('.scene-tools').hidden = false;
+  for (const control of document.querySelectorAll('[data-scene-step]')) {
+    control.addEventListener('click', () => {
+      current = (current + Number(control.dataset.sceneStep) + scenes.length) % scenes.length;
+      scenes.forEach((image, i) => { image.hidden = i !== current; });
+      document.querySelector('[data-scene-name]').textContent = scenes[current].dataset.scene;
+      document.querySelector('[data-scene-count]').textContent = String(current+1).padStart(2,'0');
+    });
+  }
+}
+
+// Preserve bookmarks from the original single-page site.
+if (document.body.classList.contains('page-bay')) {
+  const oldSections = new Map([
+    ['#services', ['services', 'servicios']], ['#approach', ['process', 'proceso']],
+    ['#areas', ['service-area', 'ubicacion']], ['#faq', ['faq', 'preguntas']],
+    ['#contact', ['contact', 'contacto']]
+  ]);
+  const section = oldSections.get(location.hash);
+  if (section) location.replace(section[document.documentElement.lang === 'es' ? 1 : 0] + '.html' + location.search);
+}
