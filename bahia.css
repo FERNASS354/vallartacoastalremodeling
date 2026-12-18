@@ -27,8 +27,9 @@
 .coastline .languages{border-left:1px solid #ffffff4d;padding-left:1.2rem;height:20px}
 .coastline .languages a[aria-current]{color:var(--sun)}
 .bay .masthead{background:var(--paper)}
-.bay .wordmark{width:clamp(190px,16.5vw,260px)}
-.bay .footer-brand{max-width:205px;filter:brightness(0) invert(1)}
+.bay .wordmark{width:clamp(155px,13vw,194px);padding-block:4px}
+.bay .footer-brand{max-width:175px}
+.bay .footer-brand,[data-theme=dark] .bay .wordmark{filter:url(#logo-on-navy)}
 .bay .header-quote,.bay .cat-overview .button{background:var(--sun);color:#072943;min-height:45px;gap:1rem;padding:.78rem 1.25rem}
 .bay .header-quote:hover,.bay .cat-overview .button:hover,.finder button:hover{background:#f7ce8c;color:#0c3049}
 .bay .desktop-nav {gap:clamp(1.2rem,2.3vw,2.7rem);font-size:clamp(.84rem,1.03vw,1rem);font-weight:600}
@@ -82,6 +83,22 @@
 .trade:hover .trade-mark{transform:translateY(-3px)}
 .trade:hover strong{color:var(--accent)}
 .page-bay .panorama{padding-top:clamp(2.3rem,4vw,5rem)}
+.service-overview{background:var(--wash);padding-block:clamp(2.5rem,5vw,5.75rem)}
+.service-overview>.wrap{display:grid;grid-template-columns: .92fr 1.08fr;gap:clamp(2rem,6vw,7rem);align-items:stretch;max-width:1280px}
+.service-overview h2{margin:.7rem 0 1.6rem;text-wrap:balance}
+.scope-image{display:block;position:relative;min-height:390px;background:var(--deep)}
+.scope-image img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 49%}
+.scope-image>span{display:flex;align-items:center;justify-content:space-between;gap:1rem;position:absolute;bottom:0;inset-inline:0;background:linear-gradient(transparent,rgba(2,23,40,.94));color:white;padding:4rem 1.5rem 1.35rem;font-weight:600}
+.scope-image>span span,.scope-row h3 span{font-weight:400}
+.scope-image:hover>span,.scope-row h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.scope-row{border-top:1px solid var(--line);padding-block:1.1rem}
+.scope-row h3 a{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-size:clamp(1.06rem,1.32vw,1.32rem);letter-spacing:-.025em}
+.scope-row h3 span{color:var(--accent)}
+.scope-row p{line-height:1.6;color:var(--muted);margin-top:.42rem;font-size:.98rem;max-width:60ch}
+.service-overview .text-link{margin-top:.6rem}
+.work-filter button[id]{scroll-margin-top:2rem}
+.work-link img[src$="kitchen-in-progress.jpg"]{object-position:50% 62%}
+.work-link img[src$="wood-shutters-cover.jpg"]{object-position:50% 55%}
 .service-head {background:var(--deep);color:white}
 .service-head>.wrap{display:grid;grid-template-columns:1fr .92fr;gap:3rem;align-items:center;padding-block:clamp(2.75rem,5vw,5.4rem)}
 .service-head h1{font-size:clamp(2.4rem,3.6vw,4.3rem)}
@@ -148,7 +165,7 @@
 .gallery-dialog video{background:#08130f}
 @media(max-width:1140px){
  .bay .desktop-nav {gap:1.25rem}
- .bay .wordmark{width:183px}
+ .bay .wordmark{width:155px}
  .trade-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
  .hero-text {width:min(60%,620px)}
  .trade-bar a{padding:.25rem .32rem}
@@ -157,7 +174,7 @@
  .trade-bar {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:1.5rem}
  .trade-bar a:nth-child(3n+1){border:0}
  .trade-bar strong {font-size:.89rem}
- .bay .wordmark{width:210px}
+ .bay .wordmark{width:157px}
  .hero-text {width:66%}
  .bay-hero h1{font-size:clamp(2.8rem,6.2vw,4.3rem)}
  .bay-hero:after{background:linear-gradient(90deg,#041d32ec 0%,#061e31a6 48%,#07152519 88%)}
@@ -166,6 +183,12 @@
  .cat-overview h1{font-size:clamp(2rem,4.1vw,3rem)}
 }
 @media(max-width:810px){
+ .service-overview>.wrap{grid-template-columns:minmax(0,1fr);gap:1.75rem}
+ .scope-image{min-height:0;aspect-ratio:1.45}
+ .scope-image>span{padding:3rem 1.1rem 1rem;font-size:.95rem}
+ .scope-row h3 a{min-height:44px;align-items:center}
+ .scope-row{padding-block:.45rem 1rem}
+ .scope-row p{margin-top:0}
  .cat-grid {grid-template-columns:minmax(0,1fr);gap:2.6rem}
  .cat-overview h1{font-size:clamp(2.4rem,7vw,3.6rem)}
  .bay .page-intro h1{font-size:clamp(2.35rem,7.5vw,3.4rem);overflow-wrap:anywhere}
@@ -183,7 +206,7 @@
 }
 @media(max-width:620px){
  :root{--bar:66px}
- .bay .wordmark{width:clamp(137px,42vw,190px)}
+ .bay .wordmark{width:clamp(125px,37vw,146px)}
  .bay .header-quote {padding:.55rem .8rem;font-size:.77rem;min-height:40px}
  .bay .header-quote span {display:none}
  .bay .header-inner,.bay .utilities{gap:.15rem}

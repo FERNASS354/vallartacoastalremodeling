@@ -166,10 +166,20 @@
   const filter=document.querySelector('.work-filter');
   if (filter) {
     filter.hidden=false;
-    for(const button of filter.querySelectorAll('button')) button.addEventListener('click',()=>{
-      for(const choice of filter.querySelectorAll('button'))choice.setAttribute('aria-pressed',String(button===choice));
+    const choices=[...filter.querySelectorAll('button')];
+    const selectGroup=button=>{
+      for(const choice of choices)choice.setAttribute('aria-pressed',String(button===choice));
       const group=button.dataset.filter;
       for(const row of document.querySelectorAll('[data-work]'))row.hidden=!!group && row.dataset.work!==group;
+      for(const link of translations)link.hash=group;
+    };
+    const readGroup=()=>selectGroup(choices.find(b=>b.dataset.filter===location.hash.slice(1)) || choices[0]);
+    readGroup();
+    window.addEventListener('hashchange',readGroup);
+    for(const button of choices)button.addEventListener('click',()=>{
+      selectGroup(button);
+      const group=button.dataset.filter;
+      history.replaceState(null,'',location.pathname+location.search+(group?'#'+group:''));
     });
   }
   const slides=[...document.querySelectorAll('[data-slide]')];
